@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AI Studio - Next-Gen Creative Suite</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 侧边栏设置 -->
+      <aside class="app-sidebar">
+        <header class="sidebar-header">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="url(#logoGradient)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <defs>
+              <linearGradient
+                id="logoGradient"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  style="stop-color: #ffffff; stop-opacity: 1"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #6366f1; stop-opacity: 1"
+                />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+            ></path>
+          </svg>
+          <h1>AI STUDIO</h1>
+        </header>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">连接设置</div>
+          <div class="input-group">
+            <label class="input-label" for="apiKeyInput"
+              >Access Token (API 令牌)</label
+            >
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="apiKeyInput"
+                placeholder="请输入 API 令牌..."
+              />
+              <button id="togglePassword" class="toggle-password">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  style="width: 16px; height: 16px"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">模型推理</div>
+          <div class="input-group">
+            <label class="input-label" for="modelSelect">神经网络模型</label>
+            <select id="modelSelect">
+              <option value="gemini-3-pro-image-preview">
+                Gemini 3 Pro Stable
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">构图与分辨率</div>
+          <div class="input-group">
+            <label class="input-label" for="aspectRatio">纵横比</label>
+            <select id="aspectRatio">
+              <option value="1:1">1:1 正方形</option>
+              <option value="16:9">16:9 宽屏</option>
+              <option value="9:16">9:16 竖屏</option>
+              <option value="4:3">4:3 经典</option>
+              <option value="3:2">3:2 风景</option>
+              <option value="4:5">4:5 肖像</option>
+              <option value="21:9">21:9 超宽屏</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="resolution">画质等级</label>
+            <select id="resolution">
+              <option value="1K">1K 标准</option>
+              <option value="2K">2K 高清</option>
+              <option value="4K">4K 超清</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 创作画布 -->
+      <main class="main-content">
+        <header class="canvas-header">
+          <h2>创意生成</h2>
+          <p class="text-muted">根据您的愿景，合成超写实的图像。</p>
+        </header>
+
+        <!-- 工具: 上传 -->
+        <section class="creative-tools">
+          <div class="upload-area" id="uploadArea">
+            <input
+              type="file"
+              id="fileInput"
+              accept="image/*"
+              multiple
+              style="display: none"
+            />
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <div class="upload-icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </div>
+              <p>导入视觉素材</p>
+              <span class="upload-hint">拖拽或点击上传参考图片</span>
+            </div>
+            <div
+              class="upload-gallery"
+              id="uploadGallery"
+              style="display: none"
+            ></div>
+          </div>
+        </section>
+
+        <!-- 工具: 提示词 -->
+        <section class="prompt-tools">
+          <div class="input-group">
+            <label class="input-label" for="promptInput"
+              >语义视觉 (提示词)</label
+            >
+            <textarea
+              id="promptInput"
+              placeholder="请描述您想要生成的画面..."
+              rows="6"
+            ></textarea>
+          </div>
+        </section>
+
+        <footer class="action-footer">
+          <button class="generate-btn" id="generateBtn">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span id="btnText">执行合成</span>
+            <span id="btnLoading" style="display: none">正在初始化模型...</span>
+          </button>
+        </footer>
+      </main>
+
+      <!-- 历史记录 -->
+      <aside class="right-panel">
+        <header class="canvas-header">
+          <h2 class="section-title">生成记录</h2>
+        </header>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">未发现本地生成的素材。</div>
+        </div>
+      </aside>
+
+      <!-- Asset Previewer -->
+      <div class="modal" id="imageModal" style="display: none">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+          <button class="modal-close" id="modalClose">×</button>
+          <img id="modalImage" alt="Asset Expansion" />
+        </div>
+      </div>
+
+      <!-- Toast Alerts -->
+      <div class="toast-container" id="toastContainer"></div>
+    </div>
+    <script src="./src/main.js" type="module"></script>
+  </body>
+</html>

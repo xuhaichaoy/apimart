@@ -1,0 +1,6 @@
+{
+    "apiEndpoint": "https://api.apimart.ai/v1/images/generations",
+    "apiKey": "",
+    "model": "gemini-3-pro-image-preview",
+    "timeout": 60
+}
